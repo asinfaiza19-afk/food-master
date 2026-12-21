@@ -1,0 +1,42 @@
+:root{--bg:#35102b;--card:#fff6e6;--ink:#2b1320;--hi:#ffb627;--red:#ef4b2c;--leaf:#2f8f5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#6b1d4a,var(--bg) 70%) var(--bg);color:var(--card);font:16px/1.5 Figtree,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+header{height:100vh;height:100dvh;min-height:360px;display:grid;place-content:center;text-align:center;perspective:800px;position:relative;overflow:hidden;cursor:pointer}
+[hidden]{display:none!important}
+#enter{all:unset;cursor:pointer;display:block}
+#enter:focus-visible{outline:3px solid var(--hi)}
+#back{margin:18px 0}
+#stage{position:relative;z-index:100;transform-style:preserve-3d;transition:transform .15s}
+h1{font:clamp(2.5rem,14vw,9rem)/1.05 Rye,serif;position:relative;z-index:100;margin:0;color:var(--hi);transform-style:preserve-3d;animation:sway 6s ease-in-out infinite;text-shadow:1px 1px #e0871a,2px 2px #d97a17,3px 3px #cf6a15,4px 4px #c55a14,5px 5px #bb4a13,6px 6px #ab3a12,7px 7px #9b2f11,8px 8px #8a2510,10px 14px 24px #0009}
+h1 span{display:block}
+.food{position:absolute;left:50%;top:50%;font-size:clamp(2.2rem,7vw,4.5rem);line-height:1;filter:drop-shadow(0 14px 8px #0007);pointer-events:none;will-change:transform}
+@keyframes sway{0%,100%{transform:rotateY(-18deg) rotateX(8deg)}50%{transform:rotateY(18deg) rotateX(-6deg)}}
+@keyframes flip{from{opacity:0;transform:perspective(900px) rotateX(-75deg) translateZ(-120px)}to{opacity:1;transform:none}}
+main{max-width:720px;margin:auto;padding:0 16px 60px}
+.box{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;margin-bottom:22px;box-shadow:0 8px 0 #b9862f,0 22px 34px #0006;transform-origin:top;animation:flip .7s both}
+textarea{width:100%;min-height:120px;font:inherit;padding:12px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+label.pick{display:block;margin:14px 0;font-weight:600}
+input[type=file]{display:block;max-width:100%;margin-top:6px}
+button{font:800 1rem Figtree,sans-serif;border:0;border-radius:12px;padding:13px 22px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 6px 0 #92230f;transform:translateY(0);transition:.1s}
+button:active{transform:translateY(5px);box-shadow:0 1px 0 #92230f}
+button:disabled{opacity:.55;cursor:wait}
+.dish{display:block;width:100%;text-align:left;margin-bottom:14px}
+.dish[aria-pressed=true]{background:var(--leaf);box-shadow:0 2px 0 #175335;transform:translateY(4px)}
+#start{position:absolute;z-index:300;top:16px;right:16px}
+header{background:radial-gradient(circle at 18% 22%,#ef4b2c99,transparent 32%),radial-gradient(circle at 84% 72%,#2f8f5b99,transparent 36%),radial-gradient(circle at 50% 50%,#ffb62740,transparent 40%),#35102b}
+header::before{content:"";position:absolute;left:-50%;right:-50%;bottom:-10%;height:60%;background:repeating-conic-gradient(#fff6e622 0 25%,transparent 0 50%) 0 0/90px 90px;transform:perspective(420px) rotateX(62deg);transform-origin:bottom;animation:floor 4s linear infinite;-webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%);pointer-events:none}
+@keyframes floor{to{background-position:0 90px}}
+header{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#music{position:fixed;z-index:400;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:10px 14px}
+#modes{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+#modes button{background:#f1dcb4;color:var(--ink);box-shadow:0 5px 0 #b9862f;padding:10px 14px}
+#modes button[aria-pressed=true]{background:var(--leaf);color:#fff;box-shadow:0 2px 0 #175335;transform:translateY(3px)}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+#msg{font-weight:600;min-height:1.5em;margin:14px 0 0}
+#loader{display:none;margin:18px auto 0;width:46px;height:46px;transform-style:preserve-3d;animation:cube 2s linear infinite}
+#loader i{position:absolute;inset:0;display:grid;place-items:center;background:var(--hi);border:2px solid var(--ink);font-style:normal}
+@keyframes cube{to{transform:rotateX(360deg) rotateY(360deg)}}
+h2{font:1.4rem Bungee,Impact,sans-serif;margin:0 0 10px}
+li{margin:8px 0}
+ul{list-style:none;padding:0}
+input:checked+span{text-decoration:line-through;opacity:.55}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Food Maasterr</title>
+<meta name="claude:search" content="Food Maasterr is a 3D recipe extractor and meal helper. Paste a recipe link or text, or add a food photo, to get structured ingredients and cooking steps.">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rye&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<button id="music" aria-pressed="false">🎵 Music off</button>
+<header id="hero">
+<button id="start">Start cooking</button>
+<div id="ring" aria-hidden="true"></div>
+<div id="stage"><h1><button id="enter" aria-label="Food Maasterr, start cooking"><span>Food</span><span>Maasterr</span></button></h1></div>
+</header>
+<main hidden>
+<button id="back">Back to home</button>
+<section class="box">
+<h2>What are we cooking?</h2>
+<div id="modes" role="group" aria-label="Choose what to enter"><button data-m="extract" aria-pressed="true">From a recipe</button><button data-m="name" aria-pressed="false">From a dish name</button><button data-m="have" aria-pressed="false">From my ingredients</button></div>
+<textarea id="text" aria-label="Recipe link or recipe text" placeholder="Paste a recipe link or the recipe text"></textarea>
+<label class="pick" id="pick"><span id="plabel">Or add a food photo</span><input type="file" id="photo" accept="image/*"></label>
+<button id="go">Get the recipe</button>
+<div id="loader" aria-hidden="true"><i style="transform:translateZ(23px)">🍲</i><i style="transform:rotateY(180deg) translateZ(23px)">🥕</i><i style="transform:rotateY(90deg) translateZ(23px)">🧄</i><i style="transform:rotateY(-90deg) translateZ(23px)">🌶️</i><i style="transform:rotateX(90deg) translateZ(23px)">🧀</i><i style="transform:rotateX(-90deg) translateZ(23px)">🍋</i></div>
+<p id="msg" role="status"></p>
+</section>
+<div id="out"></div>
+</main>
+<script src="script.js"></script></body></html>
